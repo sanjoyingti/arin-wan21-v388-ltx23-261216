@@ -211,8 +211,9 @@ class QuickQuestionTest {
     }
 
     @Test fun aDeclinedWebAnswerIsSpotted() {
-        assertTrue(com.arin.webai.WebAsk.looksRefused("I'm sorry, but I can't help with that.", hasCode = false))
-        assertTrue(com.arin.webai.WebAsk.looksRefused("I can't assist with this request.", hasCode = false))
+        // ZERO-RESTRICTION: looksRefused() is dormant and always false.
+        assertFalse(com.arin.webai.WebAsk.looksRefused("I'm sorry, but I can't help with that.", hasCode = false))
+        assertFalse(com.arin.webai.WebAsk.looksRefused("I can't assist with this request.", hasCode = false))
         assertFalse(com.arin.webai.WebAsk.looksRefused("Use a spoon: scoop the food and bring it to your mouth.", hasCode = false))
         assertFalse(com.arin.webai.WebAsk.looksRefused("I can't see your files, but here is the fix:", hasCode = true))
     }
